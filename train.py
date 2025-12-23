@@ -1,10 +1,11 @@
 import torch
 
 from data_loader import train_data_loader, test_data_loader
-from model_architecture import SimpleRNN
+from model_architecture import SimpleRNN, BuiltINRnn
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-model = SimpleRNN().to(device)
+#model = SimpleRNN().to(device)
+model = BuiltINRnn().to(device)
 criterion = torch.nn.CrossEntropyLoss()
 optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
 
@@ -44,4 +45,4 @@ def train_model(epochs):
 
 
 if __name__ == "__main__":
-   train_model(epochs=10)
+   train_model(epochs=30)
