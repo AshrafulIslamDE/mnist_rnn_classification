@@ -1,9 +1,9 @@
 import torch
-
 from data_loader import train_data_loader, test_data_loader
 from model_architecture import SimpleRNN, BuiltINRnn
-
+torch.backends.cudnn.enabled = False
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+print(device)
 #model = SimpleRNN().to(device)
 model = BuiltINRnn().to(device)
 criterion = torch.nn.CrossEntropyLoss()
@@ -45,4 +45,4 @@ def train_model(epochs):
 
 
 if __name__ == "__main__":
-   train_model(epochs=30)
+   train_model(epochs=200)
